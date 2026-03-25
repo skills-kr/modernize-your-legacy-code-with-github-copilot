@@ -1,42 +1,41 @@
-## Step 3: Run the COBOL application and create a test plan to ensure quality of our legacy codebase
+## Step 3: COBOL 애플리케이션 실행 및 레거시 코드베이스 품질 보장을 위한 테스트 계획 작성
 
-In the following activities we will build and run the COBOL accounting application and create a test plan that we can use to ensure the quality of our legacy codebase.
+다음 활동에서는 COBOL 회계 애플리케이션을 빌드하고 실행하며, 레거시 코드베이스의 품질을 보장하는 데 사용할 수 있는 테스트 계획을 작성합니다.
 
-Running the COBOL application will help us understand how it works and what it does.
+COBOL 애플리케이션을 실행하면 작동 방식과 기능을 이해하는 데 도움이 됩니다.
 
-### ⌨️ Activity: Build and run the COBOL application
+### ⌨️ Activity: COBOL 애플리케이션 빌드 및 실행
 
-COBOL is a compiled language, we need to compile the source code before we can run it.
+COBOL은 컴파일 언어입니다. 소스 코드를 실행하기 전에 컴파일해야 합니다.
 
-But... you don't know how to compile COBOL source code, right? No problem!
+하지만... COBOL 소스 코드를 컴파일하는 방법을 모르시죠? 걱정 마세요!
 
-Because that is a common task, we have already set up a custom prompt file that is ready to use in your codespace!
+이것은 일반적인 작업이기 때문에, Codespace에서 바로 사용할 수 있는 커스텀 프롬프트 파일을 이미 설정해 두었습니다!
 
-1. Inside your Copilot Chat window, make sure you are still using **Agent Mode**.
-1. Use the **Run COBOL App** prompt file by typing `/runCobolApp` in the chat input box and selecting the prompt from the list. You don't need to type anything else, just select the prompt.
+1. Copilot Chat 창에서 아직 **Agent 모드**를 사용하고 있는지 확인합니다.
+1. 채팅 입력 상자에 `/runCobolApp`을 입력하고 목록에서 프롬프트를 선택하여 **Run COBOL App** 프롬프트 파일을 사용합니다. 다른 것은 입력하지 않아도 됩니다. 프롬프트만 선택하세요.
    > ![Static Badge](https://img.shields.io/badge/-Prompt-text?style=social&logo=github%20copilot)
    >
    > ```prompt
    > /runCobolApp
    > ```
 
-   <!--- TODO: add screenshot -->
    > [!NOTE]
-   > You can find the contents of the prompt file in `.github/prompts` directory.
-   > You can learn more in the [prompt files documentation](https://code.visualstudio.com/docs/copilot/customization/prompt-files).
+   > 프롬프트 파일의 내용은 `.github/prompts` 디렉토리에서 찾을 수 있습니다.
+   > [프롬프트 파일 문서](https://code.visualstudio.com/docs/copilot/customization/prompt-files)에서 자세히 알아볼 수 있습니다.
 
-1. Play with the Cobol App to see how it works!
-   - The application will prompt you to select an option from the menu.
-   - Try playing with the different options of the COBOL accounting app and when you are done select option `4` to exit.
+1. COBOL 앱으로 작동 방식을 확인해 보세요!
+   - 애플리케이션은 메뉴에서 옵션을 선택하라는 메시지를 표시합니다.
+   - COBOL 회계 앱의 다양한 옵션을 사용해 보고, 끝내면 옵션 `4`를 선택하여 종료합니다.
 
-### ⌨️ Activity: Generate a test plan to validate the current implementation
+### ⌨️ Activity: 현재 구현을 검증하기 위한 테스트 계획 생성
 
-Given the features of our existing legacy accounting system we want to generate a comprehensive test plan that covers all critical functionalities and edge cases.
+기존 레거시 회계 시스템의 기능을 고려하여 모든 중요 기능과 엣지 케이스를 포괄하는 종합적인 테스트 계획을 생성하려고 합니다.
 
-We will use that test plan to create tests in the Node.js application later.
+이 테스트 계획을 나중에 Node.js 애플리케이션에서 테스트를 만드는 데 사용할 것입니다.
 
-1. Inside your Copilot Chat window, make sure you are still using **Agent Mode**.
-1. Provide Copilot the specific instructions and requirements for the test plan by typing or pasting the above prompt in the chat input box.
+1. Copilot Chat 창에서 아직 **Agent 모드**를 사용하고 있는지 확인합니다.
+1. 채팅 입력 상자에 위의 프롬프트를 입력하거나 붙여넣어 테스트 계획의 구체적인 지시사항과 요구사항을 Copilot에 제공합니다.
 
    > ![Static Badge](https://img.shields.io/badge/-Prompt-text?style=social&logo=github%20copilot)
    >
@@ -62,17 +61,17 @@ We will use that test plan to create tests in the Node.js application later.
    >
    > ```
 
-1. Make sure you can preview the test plan in the `docs/TESTPLAN.md` file. If there are any issues, you can continue chatting with Copilot to refine the test plan until you are satisfied with the results.
+1. `docs/TESTPLAN.md` 파일에서 테스트 계획을 미리볼 수 있는지 확인합니다. 문제가 있으면 결과가 만족스러울 때까지 Copilot과 계속 대화하여 테스트 계획을 개선할 수 있습니다.
 
-1. Commit the changes to the `docs/TESTPLAN.md` file and push to the `modernize-legacy-code` branch.
+1. `docs/TESTPLAN.md` 파일의 변경 사항을 커밋하고 `modernize-legacy-code` 브랜치에 푸시합니다.
 
    > [!TIP]
-   > You can use Copilot to help you with the commit message like in the last step, or write your own.
+   > 이전 단계처럼 Copilot을 사용하여 커밋 메시지를 작성하거나 직접 작성할 수 있습니다.
 
 <details>
-<summary>Having trouble? 🤷</summary><br/>
+<summary>문제가 있나요? 🤷</summary><br/>
 
-- If you don't see the `/runCobolApp` prompt in the list, make sure you are using **Agent Mode**.
-- If you don't get feedback, make sure your pushed the `docs/TESTPLAN.md` file changes to the branch `modernize-legacy-code`.
+- `/runCobolApp` 프롬프트가 목록에 보이지 않으면 **Agent 모드**를 사용하고 있는지 확인하세요.
+- 피드백을 받지 못하면 `docs/TESTPLAN.md` 파일 변경 사항을 `modernize-legacy-code` 브랜치에 푸시했는지 확인하세요.
 
 </details>

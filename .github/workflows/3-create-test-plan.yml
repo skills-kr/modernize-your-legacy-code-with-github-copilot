@@ -1,4 +1,4 @@
-name: Step 3 # Creating a test plan
+name: Step 3 # 테스트 계획 작성
 
 on:
   push:
@@ -17,11 +17,11 @@ env:
 
 jobs:
   find_exercise:
-    name: Find Exercise Issue
-    uses: skills/exercise-toolkit/.github/workflows/find-exercise-issue.yml@v0.8.1
+    name: 실습 이슈 찾기
+    uses: skills-kr/exercise-toolkit/.github/workflows/find-exercise-issue.yml@kr-v0.6.0
 
   check_step_work:
-    name: Check step work
+    name: 단계 작업 확인
     runs-on: ubuntu-latest
     needs: [find_exercise]
     env:
@@ -32,14 +32,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Get response templates
+      - name: 응답 템플릿 가져오기
         uses: actions/checkout@v4
         with:
-          repository: skills/exercise-toolkit
+          repository: skills-kr/exercise-toolkit
           path: exercise-toolkit
-          ref: v0.8.1
+          ref: kr-v0.6.0
 
-      - name: Find last comment
+      - name: 마지막 댓글 찾기
         id: find-last-comment
         uses: peter-evans/find-comment@v3
         with:
@@ -47,7 +47,7 @@ jobs:
           issue-number: ${{ env.ISSUE_NUMBER }}
           direction: last
 
-      - name: Update comment - checking work
+      - name: 댓글 업데이트 - 작업 확인 중
         uses: GrantBirki/comment@v2.1.1
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
@@ -56,9 +56,9 @@ jobs:
           file: exercise-toolkit/markdown-templates/step-feedback/checking-work.md
           edit-mode: replace
 
-      # START: Check practical exercise
+      # START: 실습 확인
 
-      - name: Check for a test plan and test cases
+      - name: 테스트 계획 및 테스트 케이스 확인
         id: check-test-plan-tc-id
         continue-on-error: true
         uses: skills/action-keyphrase-checker@v1
@@ -68,7 +68,7 @@ jobs:
           minimum-occurrences: 1
           case-sensitive: false
 
-      - name: Check for an explanation of main.cob
+      - name: main.cob 설명 확인
         id: check-test-plan-test-steps
         continue-on-error: true
         uses: skills/action-keyphrase-checker@v1
@@ -78,7 +78,7 @@ jobs:
           minimum-occurrences: 1
           case-sensitive: false
 
-      - name: Update comment - step results
+      - name: 댓글 업데이트 - 단계 결과
         uses: GrantBirki/comment@v2.1.1
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
@@ -89,19 +89,19 @@ jobs:
           vars: |
             step_number: 3
             results_table:
-              - description: "Check TESTPLAN.md for Test Case ID"
+              - description: "TESTPLAN.md에서 Test Case ID 확인"
                 passed: ${{ steps.check-test-plan-tc-id.outcome == 'success' }}
-              - description: "Check TESTPLAN.md for Test Steps"
+              - description: "TESTPLAN.md에서 Test Steps 확인"
                 passed: ${{ steps.check-test-plan-test-steps.outcome == 'success' }}
 
-      # END: Check practical exercise
+      # END: 실습 확인
 
-      - name: Fail job if not all checks passed
+      - name: 확인 실패 시 작업 실패 처리
         if: contains(steps.*.outcome, 'failure')
         run: exit 1
 
   post_next_step_content:
-    name: Post next step content
+    name: 다음 단계 내용 게시
     needs: [find_exercise, check_step_work]
     runs-on: ubuntu-latest
     env:
@@ -112,14 +112,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Get response templates
+      - name: 응답 템플릿 가져오기
         uses: actions/checkout@v4
         with:
-          repository: skills/exercise-toolkit
+          repository: skills-kr/exercise-toolkit
           path: exercise-toolkit
-          ref: v0.8.1
+          ref: kr-v0.6.0
 
-      - name: Create comment - step finished
+      - name: 댓글 생성 - 단계 완료
         uses: GrantBirki/comment@v2.1.1
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
@@ -128,23 +128,34 @@ jobs:
           vars: |
             next_step_number: 4
 
-      - name: Create comment - add step content
+      - name: 댓글 생성 - 단계 내용 추가
         uses: GrantBirki/comment@v2.1.1
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
           issue-number: ${{ env.ISSUE_NUMBER }}
           file: ${{ env.STEP_4_FILE }}
 
-      - name: Create comment - watching for progress
+      - name: 댓글 생성 - 진행 상황 감시
         uses: GrantBirki/comment@v2.1.1
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
           issue-number: ${{ env.ISSUE_NUMBER }}
           file: exercise-toolkit/markdown-templates/step-feedback/watching-for-progress.md
 
-      - name: Disable current workflow and enable next one
+      - name: 현재 워크플로우 비활성화 및 다음 활성화
         run: |
           gh workflow disable "${{github.workflow}}"
           gh workflow enable "Step 4"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Workshop Tracker에 단계 보고
+        if: success()
+        continue-on-error: true
+        run: |
+          SESSION_ID=$(jq -r '.sessionId' .github/workshop-config.json)
+          TRACK=$(jq -r '.track' .github/workshop-config.json)
+          API_URL=$(jq -r '.apiUrl' .github/workshop-config.json)
+          curl -s -X POST "$API_URL" \
+            -H "Content-Type: application/json" \
+            -d '{"sessionId": "'"$SESSION_ID"'", "type": "step", "step": 3, "description": "테스트 계획", "username": "'"$GITHUB_ACTOR"'", "repo": "'"$GITHUB_REPOSITORY"'", "track": "'"$TRACK"'", "runId": "'"$GITHUB_RUN_ID"'"}' || true

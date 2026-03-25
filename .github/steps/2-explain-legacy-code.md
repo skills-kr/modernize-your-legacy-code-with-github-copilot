@@ -1,26 +1,26 @@
-## Step 2: Understanding the School's Legacy COBOL Accounting System
+## Step 2: 학교의 레거시 COBOL 회계 시스템 이해하기
 
-In this step, you'll explore the school's legacy COBOL accounting system to understand its structure and functionality. This will help you prepare for the modernization process.
+이 단계에서는 학교의 레거시 COBOL 회계 시스템을 탐색하여 그 구조와 기능을 이해합니다. 이것은 현대화 프로세스를 준비하는 데 도움이 됩니다.
 
-### ⌨️ Activity: Exploring the School's Legacy Accounting System
+### ⌨️ Activity: 학교의 레거시 회계 시스템 탐색하기
 
-Before we can modernize the school's accounting system, we need to understand how it works.
+학교의 회계 시스템을 현대화하기 전에, 어떻게 작동하는지 이해해야 합니다.
 
-First, take a few minutes to explore the COBOL files in the repository, you will find them in the `src/cobol` directory.
+먼저, 저장소의 COBOL 파일을 몇 분간 탐색해 보세요. `src/cobol` 디렉토리에서 찾을 수 있습니다.
 
 > [!NOTE]
-> COBOL is a legacy language that was widely used in the 1960s and 1970s for business applications. It has a very different syntax and structure compared to modern programming languages.
+> COBOL은 1960년대와 1970년대에 비즈니스 애플리케이션에 널리 사용되었던 레거시 언어입니다. 현대 프로그래밍 언어와 비교하면 매우 다른 구문과 구조를 가지고 있습니다.
 >
-> You may not be familiar with COBOL, but don't worry! GitHub Copilot can help you understand the code and its purpose.
+> COBOL에 익숙하지 않더라도 걱정하지 마세요! GitHub Copilot이 코드와 그 목적을 이해하는 데 도움을 줄 수 있습니다.
 
-Let's use GitHub Copilot to help us understand the COBOL code!
+GitHub Copilot을 사용하여 COBOL 코드를 이해해 봅시다!
 
-1. Open up Copilot Chat window in the sidebar and select **Agent** Mode. You will use it for the rest of the exercise.
-1. Click **Add Context...** in the Copilot Chat sidebar, select **Files & Folders** then select the `src/` directory. This will put the COBOL files in the prompt context so Copilot will be sure what files you are referring to in the following prompt.
+1. 사이드바에서 Copilot Chat 창을 열고 **Agent** 모드를 선택합니다. 나머지 실습에서도 이 모드를 사용합니다.
+1. Copilot Chat 사이드바에서 **Add Context...**를 클릭하고, **Files & Folders**를 선택한 다음 `src/` 디렉토리를 선택합니다. 이렇게 하면 COBOL 파일이 프롬프트 컨텍스트에 포함되어 다음 프롬프트에서 어떤 파일을 참조하는지 Copilot이 확실하게 알 수 있습니다.
 
-1. Let's Ask Copilot in Agent mode to:
-   - Explain the purpose of each file in the context of the school's accounting system
-   - Create a `docs/README.md` file and document it's findings, especially the key functions and business requirements
+1. Agent 모드에서 Copilot에게 다음을 요청합시다:
+   - 학교 회계 시스템의 맥락에서 각 파일의 목적을 설명
+   - `docs/README.md` 파일을 만들고 발견한 내용, 특히 핵심 함수와 비즈니스 요구 사항을 문서화
 
    > ![Static Badge](https://img.shields.io/badge/-Prompt-text?style=social&logo=github%20copilot)
    >
@@ -32,32 +32,32 @@ Let's use GitHub Copilot to help us understand the COBOL code!
    > ```
 
    > [!TIP]
-   > Creating good prompts is a combination of proper context, clarity and specificity. Learn more about [Prompt Engineering](https://docs.github.com/en/copilot/concepts/prompt-engineering-for-copilot-chat).
+   > 좋은 프롬프트를 만드는 것은 적절한 컨텍스트, 명확성, 구체성의 조합입니다. [프롬프트 엔지니어링](https://docs.github.com/en/copilot/concepts/prompt-engineering-for-copilot-chat)에 대해 자세히 알아보세요.
 
 <details>
-<summary>Having trouble? 🤷</summary><br/>
+<summary>문제가 있나요? 🤷</summary><br/>
 
-- COBOL is a column-sensitive language. The code is organized in divisions (IDENTIFICATION, DATA, PROCEDURE) and sections.
-- The `main.cob` file handles the user interface and menu options (view student balance, process payment, record purchase, exit)
-- The `operations.cob` file contains the logic for different student account operations
-- The `data.cob` file manages the storage of student account balances
+- COBOL은 열에 민감한 언어입니다. 코드는 구획(IDENTIFICATION, DATA, PROCEDURE)과 섹션으로 구성됩니다.
+- `main.cob` 파일은 사용자 인터페이스와 메뉴 옵션을 처리합니다 (학생 잔액 조회, 결제 처리, 구매 기록, 종료).
+- `operations.cob` 파일은 다양한 학생 계정 작업에 대한 로직을 포함합니다.
+- `data.cob` 파일은 학생 계정 잔액의 저장을 관리합니다.
 
 </details>
 
-### ⌨️ Activity: Create a data flow diagram
+### ⌨️ Activity: 데이터 흐름 다이어그램 만들기
 
-Now that you have a better understanding of the school's accounting system, let's visualize how data flows through it. We can use that later as context for Copilot to help us modernize the code.
+이제 학교의 회계 시스템에 대해 더 잘 이해했으니, 데이터가 시스템을 통해 어떻게 흐르는지 시각화합시다. 나중에 Copilot이 코드를 현대화하는 데 도움이 되는 컨텍스트로 사용할 수 있습니다.
 
 > [!NOTE]
-> Notice how we are breaking down the task into smaller steps.
+> 작업을 더 작은 단계로 나누고 있다는 것에 주목하세요.
 >
-> You will find that Copilot is more effective when you provide it with specific smaller tasks rather than trying to do everything at once, e.g `Hey Copilot, refactor this COBOL codebase to Node.js`.
+> Copilot은 모든 것을 한 번에 시도하는 것보다 (예: `Hey Copilot, 이 COBOL 코드베이스를 Node.js로 리팩토링해`) 구체적이고 작은 작업을 제공할 때 더 효과적이라는 것을 알게 될 것입니다.
 >
-> This is especially true when working on large codebase modernizations and context window limitations come into play.
+> 이것은 특히 대규모 코드베이스 현대화와 컨텍스트 창 제한이 관련될 때 더욱 그렇습니다.
 
-Let's visualize the data flow with a diagram!
+다이어그램으로 데이터 흐름을 시각화합시다!
 
-1. Ask Copilot to Create a Mermaid data flow diagram (DFD) that illustrates how data moves through the school's accounting system.
+1. Copilot에게 학교 회계 시스템을 통해 데이터가 어떻게 이동하는지 보여주는 Mermaid 데이터 흐름 다이어그램(DFD)을 만들도록 요청합니다.
 
    > ![Static Badge](https://img.shields.io/badge/-Prompt-text?style=social&logo=github%20copilot)
    >
@@ -69,30 +69,30 @@ Let's visualize the data flow with a diagram!
    > the end of the docs/README.md markdown file.
    > ```
 
-1. Make sure you can preview the diagram in the `docs/README.md` file.
+1. `docs/README.md` 파일에서 다이어그램을 미리볼 수 있는지 확인합니다.
 
-1. In the left sidebar, select the `Source Control` tab and make sure you are making changes on `modernize-legacy-code`branch.
+1. 왼쪽 사이드바에서 `Source Control` 탭을 선택하고 `modernize-legacy-code` 브랜치에서 변경하고 있는지 확인합니다.
 
    > [!TIP]
-   > Opening a file from the source control area will show the differences to the original rather than simply opening it.
+   > 소스 컨트롤 영역에서 파일을 열면 단순히 여는 것이 아니라 원본과의 차이점이 표시됩니다.
 
-1. Find the `docs/README.md` file and press the `+` sign to collect your changes together in the staging area.
+1. `docs/README.md` 파일을 찾고 `+` 기호를 눌러 변경 사항을 스테이징 영역에 모읍니다.
 
-1. Above the list of staged changes, find the **Message** text box, but **don't enter anything** for now.
+1. 스테이징된 변경 사항 목록 위에서 **Message** 텍스트 박스를 찾되, 지금은 **아무것도 입력하지 마세요**.
 
-   - Typically, you would write a short description of the changes here, but now we have Copilot to help out!
+   - 일반적으로 여기에 변경 사항에 대한 짧은 설명을 작성하지만, 이제 Copilot이 도와줍니다!
 
-1. To the right of the **Message** text box, find and click the **Generate Commit Message with Copilot** button (sparkles icon).
+1. **Message** 텍스트 박스 오른쪽에서 **Copilot으로 커밋 메시지 생성** 버튼(반짝이 아이콘)을 찾아 클릭합니다.
 
-1. Press the **Commit** button and **Sync Changes** button to push your changes to the `modernize-legacy-code`branch on GitHub.
+1. **Commit** 버튼과 **Sync Changes** 버튼을 눌러 변경 사항을 GitHub의 `modernize-legacy-code` 브랜치에 푸시합니다.
 
-1. Wait a moment for Mona to check your work, provide feedback, and share the next lesson.
+1. Mona가 작업을 확인하고 피드백을 제공하며 다음 레슨을 공유할 때까지 잠시 기다립니다.
 
 <details>
-<summary>Having trouble? 🤷</summary><br/>
+<summary>문제가 있나요? 🤷</summary><br/>
 
-If you don't get feedback, here are some things to check:
+피드백을 받지 못하는 경우 다음을 확인하세요:
 
-- Make sure your pushed the `docs/README.md` file changes to the branch `modernize-legacy-code`.
+- `docs/README.md` 파일 변경 사항을 `modernize-legacy-code` 브랜치에 푸시했는지 확인하세요.
 
 </details>

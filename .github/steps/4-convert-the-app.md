@@ -1,18 +1,18 @@
-## Step 4: Convert the legacy COBOL code to Node.js
+## Step 4: 레거시 COBOL 코드를 Node.js로 변환하기
 
-Perfect! Now that we've generated the data flow diagram and prepared our comprehensive test plan, we have all the context we need to leverage GitHub Copilot for the actual code transformation from COBOL to Node.js.
+완벽합니다! 이제 데이터 흐름 다이어그램을 생성하고 종합적인 테스트 계획을 준비했으므로, COBOL에서 Node.js로의 실제 코드 변환을 위해 GitHub Copilot을 활용하는 데 필요한 모든 컨텍스트가 갖추어졌습니다.
 
-The data flow diagram helps us understand how data moves through the system, while the test plan ensures we maintain the same functionality during modernization. With this foundation, GitHub Copilot can intelligently convert our legacy code while preserving business logic.
+데이터 흐름 다이어그램은 시스템을 통해 데이터가 어떻게 이동하는지 이해하는 데 도움이 되고, 테스트 계획은 현대화 과정에서 동일한 기능을 유지하도록 보장합니다. 이 기반을 통해 GitHub Copilot은 비즈니스 로직을 보존하면서 레거시 코드를 지능적으로 변환할 수 있습니다.
 
-### ⌨️ Activity: Leverage Copilot to Transform COBOL to Node.js
+### ⌨️ Activity: Copilot을 활용하여 COBOL을 Node.js로 변환
 
-Let's use GitHub Copilot to do the heavy lifting of converting our COBOL application to modern Node.js. Copilot will use the existing codebase, data flow understanding to create a functionally equivalent Node.js application.
+GitHub Copilot을 사용하여 COBOL 애플리케이션을 현대적인 Node.js로 변환하는 무거운 작업을 해봅시다. Copilot은 기존 코드베이스와 데이터 흐름 이해를 사용하여 기능적으로 동등한 Node.js 애플리케이션을 만들 것입니다.
 
 > [!NOTE]
-> It is still important to be specific and clear in your prompt to ensure Copilot does exactly what you need!
+> Copilot이 정확히 필요한 것을 수행하도록 구체적이고 명확한 프롬프트를 작성하는 것이 여전히 중요합니다!
 
-1. Open your Copilot Chat window and make sure you are using **Agent Mode**.
-1. Provide the following prompt to Copilot to start the conversion process:
+1. Copilot Chat 창을 열고 **Agent 모드**를 사용하고 있는지 확인합니다.
+1. 변환 프로세스를 시작하기 위해 Copilot에 다음 프롬프트를 제공합니다:
 
     > ![Static Badge](https://img.shields.io/badge/-Prompt-text?style=social&logo=github%20copilot)
     >
@@ -32,20 +32,19 @@ Let's use GitHub Copilot to do the heavy lifting of converting our COBOL applica
     > Create a .vscode/launch.json file to run the Node.js application
     > ```
 
-1. Ensure the Node.js application is created in the `src/accounting` directory and that you can run it from the `Run and Debug` sidebar in VS Code.
-     <!--- TODO add screenshot -->
+1. Node.js 애플리케이션이 `src/accounting` 디렉토리에 생성되고 VS Code의 `Run and Debug` 사이드바에서 실행할 수 있는지 확인합니다.
 
-1. Make sure the application works the same as the original COBOL application.
+1. 애플리케이션이 원래 COBOL 애플리케이션과 동일하게 작동하는지 확인합니다.
 
-### ⌨️ Activity: Create Unit Tests Based on Our Test Plan
+### ⌨️ Activity: 테스트 계획을 기반으로 단위 테스트 만들기
 
-Let's use the test plan we generated earlier as the blueprint for creating comprehensive unit tests. This ensures our modernized code behaves exactly like the original COBOL system.
+이전에 생성한 테스트 계획을 종합적인 단위 테스트 생성의 청사진으로 사용합시다. 이렇게 하면 현대화된 코드가 원래 COBOL 시스템과 정확히 동일하게 동작하는지 보장합니다.
 
-Since we already have a detailed test plan in `docs/TESTPLAN.md`, GitHub Copilot can use that as context to create matching unit tests for our new Node.js implementation.
+`docs/TESTPLAN.md`에 상세한 테스트 계획이 이미 있으므로, GitHub Copilot이 이를 컨텍스트로 사용하여 새 Node.js 구현에 맞는 단위 테스트를 만들 수 있습니다.
 
-1. Open your Copilot Chat window and make sure you are using **Agent Mode**.
-1. Attach the `docs/TESTPLAN.md` file to the chat so Copilot can use it as context.
-1. Provide the following prompt to Copilot to generate unit tests:
+1. Copilot Chat 창을 열고 **Agent 모드**를 사용하고 있는지 확인합니다.
+1. `docs/TESTPLAN.md` 파일을 채팅에 첨부하여 Copilot이 컨텍스트로 사용할 수 있도록 합니다.
+1. 단위 테스트를 생성하기 위해 Copilot에 다음 프롬프트를 제공합니다:
     > ![Static Badge](https://img.shields.io/badge/-Prompt-text?style=social&logo=github%20copilot)
     >
     > ```prompt
@@ -58,16 +57,16 @@ Since we already have a detailed test plan in `docs/TESTPLAN.md`, GitHub Copilot
     >   described in the COBOL test plan.
     > ```
 
-1. Copilot Agent Mode should generate unit tests and make sure they run. With its self-healing capabilities, Copilot should automatically fix any issues that arise during the test generation process.
-   > If there are any issues, you can continue chatting with Copilot to refine the tests until they are passing and you are satisfied with the results.
+1. Copilot Agent 모드는 단위 테스트를 생성하고 실행되는지 확인해야 합니다. 자가 치유 기능을 통해 Copilot은 테스트 생성 중 발생하는 문제를 자동으로 수정해야 합니다.
+   > 문제가 있으면 테스트가 통과되고 결과가 만족스러울 때까지 Copilot과 계속 대화하여 테스트를 개선할 수 있습니다.
 
-### ⌨️ Activity: Final checks and commit your changes
+### ⌨️ Activity: 최종 확인 및 변경 사항 커밋
 
-You're almost done! Now let's verify that our Node.js application works exactly like the original COBOL system.
+거의 다 되었습니다! 이제 Node.js 애플리케이션이 원래 COBOL 시스템과 정확히 동일하게 작동하는지 확인합시다.
 
-Take a moment to run the application and test suite yourself to ensure everything is functioning as expected.
+잠시 시간을 들여 애플리케이션과 테스트 스위트를 직접 실행하여 모든 것이 예상대로 작동하는지 확인합니다.
 
-1. You can use Copilot chat to help with this process.
+1. Copilot 채팅을 사용하여 이 프로세스를 도울 수 있습니다.
 
     > ![Static Badge](https://img.shields.io/badge/-Prompt-text?style=social&logo=github%20copilot)
     >
@@ -75,34 +74,34 @@ Take a moment to run the application and test suite yourself to ensure everythin
     > Run the Node.js application and run the test suite and verify tests pass.
     > ```
 
-1. Commit the changes to the `src/accounting` directory and push to the `modernize-legacy-code` branch.
+1. `src/accounting` 디렉토리의 변경 사항을 커밋하고 `modernize-legacy-code` 브랜치에 푸시합니다.
 
    > [!TIP]
-   > You can use the source control side panel like you did in the previous steps!
+   > 이전 단계처럼 소스 컨트롤 사이드 패널을 사용할 수 있습니다!
 
 <details>
-<summary>Having trouble? 🤷</summary><br/>
+<summary>문제가 있나요? 🤷</summary><br/>
 
-If you don't get feedback, here are some things to check:
+피드백을 받지 못하는 경우 다음을 확인하세요:
 
-- Make sure your pushed the `src/accounting/*` changes to the branch `modernize-legacy-code`.
+- `src/accounting/*` 변경 사항을 `modernize-legacy-code` 브랜치에 푸시했는지 확인하세요.
 
 </details>
 
-### :keyboard: Activity: Create a pull request and merge
+### :keyboard: Activity: Pull Request 생성 및 머지
 
-Not much left! Let's create a pull request and merge our changes to `main`.
+거의 끝났습니다! Pull Request를 생성하고 변경 사항을 `main`에 머지합시다.
 
-1. In the web browser, navigate to your repository.
-1. At the top click on the **Pull requests** tab. Notice the banner suggesting to create a pull request.
-1. In the top right, press the green **Compare & pull request** button.
-1. On the **Open a pull request** page, enter the following options:
+1. 웹 브라우저에서 저장소로 이동합니다.
+1. 상단의 **Pull requests** 탭을 클릭합니다. Pull Request를 만들라는 배너가 표시됩니다.
+1. 오른쪽 상단에서 녹색 **Compare & pull request** 버튼을 누릅니다.
+1. **Open a pull request** 페이지에서 다음 옵션을 입력합니다:
 
-   - For the **base** branch, select `main`.
-   - For the **compare** branch, select the `modernize-legacy-code` branch.
-   - For the **add a title** field, enter `Modernize my legacy COBOL application to Node.js`.
-   - For the **add a description** field, click the Copilot button and select summary to have one generated. [GitHub Copilot pull request summary docs](https://docs.github.com/en/enterprise-cloud@latest/copilot/using-github-copilot/using-github-copilot-for-pull-requests/creating-a-pull-request-summary-with-github-copilot)
-   - Alternately, you write your own such as:
+   - **base** 브랜치로 `main`을 선택합니다.
+   - **compare** 브랜치로 `modernize-legacy-code` 브랜치를 선택합니다.
+   - **add a title** 필드에 `Modernize my legacy COBOL application to Node.js`를 입력합니다.
+   - **add a description** 필드에서 Copilot 버튼을 클릭하고 summary를 선택하여 자동 생성합니다. [GitHub Copilot PR 요약 문서](https://docs.github.com/en/enterprise-cloud@latest/copilot/using-github-copilot/using-github-copilot-for-pull-requests/creating-a-pull-request-summary-with-github-copilot)
+   - 또는 직접 작성할 수도 있습니다:
 
      ```md
      Modernize my legacy COBOL application to Node.js with an explanation of the COBOL code and a test plan.
@@ -110,6 +109,6 @@ Not much left! Let's create a pull request and merge our changes to `main`.
      It also includes unit tests based on the test plan.
      ```
 
-1. Press the green **Create pull request** button.
-1. Scroll down to review the commit history and ensure your changes are present.
-1. At the bottom, press the green **Merge pull request** button and then the green **Confirm merge** button.
+1. 녹색 **Create pull request** 버튼을 누릅니다.
+1. 아래로 스크롤하여 커밋 기록을 검토하고 변경 사항이 있는지 확인합니다.
+1. 하단에서 녹색 **Merge pull request** 버튼을 누르고 녹색 **Confirm merge** 버튼을 누릅니다.
